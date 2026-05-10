@@ -42,3 +42,7 @@ class Post(Base):
     @property
     def total_reactions(self) -> int:
         return len(self.reactions)
+
+    @property
+    def comment_count(self) -> int:
+        return len(self.comments)

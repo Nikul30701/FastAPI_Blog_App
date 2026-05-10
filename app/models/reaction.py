@@ -1,7 +1,13 @@
 from datetime import datetime, timezone
-from sqlalchemy import String, DateTime, Integer, ForeignKey, UniqueConstraint
+from enum import Enum as PyEnum
+from sqlalchemy import String, DateTime, Integer, ForeignKey, UniqueConstraint, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
+
+
+class ReactionType(str, PyEnum):
+    LIKE = "like"
+    DISLIKE = "dislike"
 
 
 class Reaction(Base):
@@ -13,7 +19,9 @@ class Reaction(Base):
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    reaction_type: Mapped[str] = mapped_column(String(20), nullable=False)  # "like" or "dislike"
+    reaction_type: Mapped[str] = mapped_column(
+        Enum(ReactionType), nullable=False
+    )
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"))
     post_id: Mapped[int] = mapped_column(Integer, ForeignKey("posts.id"))
 
