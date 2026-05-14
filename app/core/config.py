@@ -14,8 +14,8 @@ class Settings(BaseSettings):
     # Database
     # PostgreSQL connection settings
     postgres_host: str = "localhost"
-    postgres_port: int = 5432
-    postgres_db: str = "blog_db"
+    postgres_port: int = 5433
+    postgres_db: str = "FastAPI_Blog_App"
     postgres_user: str = "postgres"
     postgres_password: str = ""
     
